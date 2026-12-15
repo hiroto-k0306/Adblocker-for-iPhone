@@ -1,0 +1,192 @@
+name: Build Nagi Local IPA
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  schedule:
+    # Weekly refresh at Monday 03:00 JST (Sunday 18:00 UTC)
+    - cron: "0 18 * * 0"
+  workflow_dispatch:
+    inputs:
+      update_filters:
+        description: "配布元から最新のフィルターリストを取得して組み込む"
+        required: false
+        default: true
+        type: boolean
+      base_id:
+        description: "バンドルIDのベース（空欄時は NAGI_BASE_ID 変数または既定値を使用）"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-ipa
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run baseline checks
+        run: |
+          python3 -B Nagi/Tests/test_rules.py
+          sh Nagi/Tools/build.sh --check
+          sh Nagi/Tests/engine.sh
+          python3 -B OptionalDNS/verify_profile.py
+          python3 -B OptionalDNS/verify_ios27.py
+
+      - name: Refresh filter lists (scheduled or requested)
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.update_filters)
+        run: |
+          set -eu
+          backup=$(mktemp -d)
+          trap 'rm -rf -- "$backup"' EXIT
+
+          refresh_one() {
+            key="$1"
+            url="$2"
+            dest="Nagi/Filters/${key}.txt"
+            cp "$dest" "${backup}/${key}.txt"
+            tmp="${backup}/${key}.new.txt"
+            if curl -fsSL --max-time 20 --max-filesize 5000000 "$url" -o "$tmp"; then
+              cp "$tmp" "$dest"
+              if sh Nagi/Tools/build.sh; then
+                echo "Updated ${key} from upstream"
+                return 0
+              fi
+              echo "Validation failed for ${key}; keeping previous bundled copy" >&2
+            else
+              echo "Download failed for ${key}; keeping previous bundled copy" >&2
+            fi
+            cp "${backup}/${key}.txt" "$dest"
+          }
+
+          refresh_one easylist "https://easylist.to/easylist/easylist.txt"
+          refresh_one easyprivacy "https://easylist.to/easylist/easyprivacy.txt"
+          refresh_one japanese "https://filters.adtidy.org/extension/chromium/filters/7.txt"
+
+          sh Nagi/Tools/build.sh
+
+      - name: Determine build metadata
+        id: meta
+        env:
+          INPUT_BASE_ID: ${{ github.event.inputs.base_id }}
+          VAR_BASE_ID: ${{ vars.NAGI_BASE_ID }}
+        run: |
+          APP_VERSION="0.2.${{ github.run_number }}"
+          BUILD_NUMBER="${{ github.run_number }}"
+          TAG="v${APP_VERSION}"
+          BASE_ID="${INPUT_BASE_ID:-${VAR_BASE_ID:-jp.example.nagi.personal}}"
+          echo "app_version=${APP_VERSION}" >> "$GITHUB_OUTPUT"
+          echo "build_number=${BUILD_NUMBER}" >> "$GITHUB_OUTPUT"
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          echo "base_id=${BASE_ID}" >> "$GITHUB_OUTPUT"
+
+      - name: Build unsigned Nagi Local app
+        env:
+          APP_VERSION: ${{ steps.meta.outputs.app_version }}
+          BUILD_NUMBER: ${{ steps.meta.outputs.build_number }}
+          BASE_ID: ${{ steps.meta.outputs.base_id }}
+        run: |
+          xcodebuild \
+            -project Nagi/Nagi.xcodeproj \
+            -scheme "Nagi Local" \
+            -configuration LocalRelease \
+            -destination 'generic/platform=iOS' \
+            -sdk iphoneos \
+            -derivedDataPath build/derived \
+            NAGI_BASE_ID="$BASE_ID" \
+            MARKETING_VERSION="$APP_VERSION" \
+            CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
+
+      - name: Package IPA and generate SideStore source.json
+        env:
+          APP_VERSION: ${{ steps.meta.outputs.app_version }}
+          BUILD_NUMBER: ${{ steps.meta.outputs.build_number }}
+          TAG: ${{ steps.meta.outputs.tag }}
+        run: |
+          set -eu
+          APP_PATH="build/derived/Build/Products/LocalRelease-iphoneos/Nagi.app"
+          test -x "${APP_PATH}/Nagi"
+          test -x "${APP_PATH}/PlugIns/NagiBlocker.appex/NagiBlocker"
+          test -x "${APP_PATH}/PlugIns/NagiVideo.appex/NagiVideo"
+
+          mkdir -p build/ipa_root/Payload build/out
+          cp -R "$APP_PATH" build/ipa_root/Payload/Nagi.app
+
+          IPA_NAME="Nagi-Local-${APP_VERSION}.ipa"
+          (cd build/ipa_root && zip -qry "../out/${IPA_NAME}" Payload)
+          cp Nagi/App/Assets.xcassets/AppIcon.appiconset/Nagi.png build/out/Nagi.png
+
+          python3 -B .github/scripts/make_source.py \
+            --repo "${{ github.repository }}" \
+            --tag "$TAG" \
+            --version "$APP_VERSION" \
+            --build-version "$BUILD_NUMBER" \
+            --ipa "build/out/${IPA_NAME}" \
+            --bundled Nagi/Rules/bundled.json \
+            --output build/out/source.json
+
+          cp OptionalDNS/Nagi-LimitedDNS.mobileconfig build/out/
+          cp OptionalDNS/Nagi-LimitedDNS-RewardSafe.mobileconfig build/out/
+          cp OptionalDNS/iOS27/Nagi-LimitedDNS-iOS27.mobileconfig build/out/
+          cp OptionalDNS/iOS27/Nagi-LimitedDNS-RewardSafe-iOS27.mobileconfig build/out/
+
+          ls -lh build/out
+
+      - name: Upload workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: nagi-local-${{ steps.meta.outputs.app_version }}
+          path: build/out/*
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          APP_VERSION: ${{ steps.meta.outputs.app_version }}
+          TAG: ${{ steps.meta.outputs.tag }}
+        run: |
+          set -eu
+          IPA_PATH="build/out/Nagi-Local-${APP_VERSION}.ipa"
+          printf '%s\n' \
+            'GitHub Actions で自動ビルドした未署名の `Nagi Local` です（Personal Team / SideStore 向け）。' \
+            'SideStore のソース URL（公開リポジトリ時）:' \
+            '`https://github.com/${{ github.repository }}/releases/latest/download/source.json`' \
+            > build/notes.md
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" \
+              "$IPA_PATH" \
+              build/out/source.json \
+              build/out/Nagi.png \
+              build/out/Nagi-LimitedDNS.mobileconfig \
+              build/out/Nagi-LimitedDNS-RewardSafe.mobileconfig \
+              build/out/Nagi-LimitedDNS-iOS27.mobileconfig \
+              build/out/Nagi-LimitedDNS-RewardSafe-iOS27.mobileconfig \
+              --clobber
+            gh release edit "$TAG" --latest --notes-file build/notes.md
+          else
+            gh release create "$TAG" \
+              "$IPA_PATH" \
+              build/out/source.json \
+              build/out/Nagi.png \
+              build/out/Nagi-LimitedDNS.mobileconfig \
+              build/out/Nagi-LimitedDNS-RewardSafe.mobileconfig \
+              build/out/Nagi-LimitedDNS-iOS27.mobileconfig \
+              build/out/Nagi-LimitedDNS-RewardSafe-iOS27.mobileconfig \
+              --latest \
+              --title "Nagi Local ${APP_VERSION}" \
+              --notes-file build/notes.md
+          fi

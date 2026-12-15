@@ -1,0 +1,4 @@
+# Optional: domains on which Nagi should leave the whole page unfiltered.
+# Enter one lowercase ASCII hostname per line (no URLs). Subdomains included.
+# e.g.
+# example.org

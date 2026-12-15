@@ -1,0 +1,48 @@
+# Keep these precise: no generic "banner", "sponsor" or "promo" selectors.
+ins.adsbygoogle
+[id^="div-gpt-ad-"]
+iframe[id^="google_ads_iframe_"]
+iframe[id^="google_ads_frame"]
+iframe[name^="google_ads_iframe_"]
+iframe[src^="https://googleads.g.doubleclick.net/"]
+iframe[src^="https://tpc.googlesyndication.com/"]
+iframe[src^="https://ad.doubleclick.net/"]
+[id^="google_ads_top_frame"]
+.google-auto-placed
+.google-anno-skip.adsbygoogle
+div[data-google-query-id][id*="gpt"]
+div[data-ad-client^="ca-pub-"][data-ad-slot]
+div[data-ad-unit-path]
+div[data-advertisement-id]
+div[data-ad-slot][data-ad-format]
+div.advertisement
+aside.advertisement
+div.advertisement-container
+div.advertisement-wrapper
+div.ad-banner
+div.ad-slot
+div.ad-unit
+div.ad-container
+div.ad-wrapper
+div.ad-leaderboard
+#top-ad-slot
+#bottom-ad-slot
+#google_ads_div
+#google_ads_iframe
+[data-testid="ad-slot"]
+[data-testid="ad-container"]
+[data-testid="advertisement"]
+.taboola-widget
+.trc_rbox_container
+[id^="taboola-below-"]
+[id^="taboola-above-"]
+.OUTBRAIN[data-widget-id]
+iframe[src^="https://yads.c.yimg.jp/" i]
+iframe[src^="http://yads.c.yimg.jp/" i]
+iframe[src^="//yads.c.yimg.jp/" i]
+div[id^="yads_ad_"]
+div[id^="nend_adspace_"]
+div[id^="imobile_adspot_"]
+div[id^="geniee_ad_"]
+div[id^="adstir_container_"]
+div[id^="microad_adspot_"]

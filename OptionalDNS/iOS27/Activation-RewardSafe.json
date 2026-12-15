@@ -1,0 +1,10 @@
+{
+  "Type": "com.apple.activation.simple",
+  "Identifier": "5B3F9C10-7D42-4A86-9E15-8C4A2B6D3F70",
+  "ServerToken": "A62D4E89-1B07-4C35-8F92-4E7C1D5A9B64",
+  "Payload": {
+    "StandardConfigurations": [
+      "9A4E2F18-6C3B-4B71-8D25-3F7C1E90A422"
+    ]
+  }
+}

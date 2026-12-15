@@ -1,0 +1,5 @@
+// Your unique reverse-domain identifier (without .Blocker / .Video).
+// Override these values, and optionally DEVELOPMENT_TEAM, in LocalSigning.xcconfig.
+NAGI_BASE_ID = jp.example.nagi.personal
+NAGI_GROUP_ID = group.$(NAGI_BASE_ID)
+#include? "LocalSigning.xcconfig"

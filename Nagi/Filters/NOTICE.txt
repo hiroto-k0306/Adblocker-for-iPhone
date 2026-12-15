@@ -1,0 +1,38 @@
+Filter sources for Nagi for Safari 0.2.0
+Snapshot date 2026-12-15 UTC. Original text files in this directory are
+included unchanged. The app processes these as data only.
+
+EasyList
+  easylist.txt   v202612150104
+  The EasyList authors, https://easylist.to/
+  https://easylist.to/easylist/easylist.txt
+  SHA-256 fecea277c1fb4d4f1300928b2423fecb5490b2a4bc467268a07a000557aac771
+
+EasyPrivacy
+  easyprivacy.txt   v202612150057
+  The EasyList authors, https://easylist.to/
+  https://easylist.to/easylist/easyprivacy.txt
+  SHA-256 44f5d5f754e95073c5c2c939a5688ba1f6434af659c5fc084e234cd119b1b4b3
+
+The GPL v3 option of the EasyList dual license applies to these copies.
+https://easylist.to/pages/licence.html
+https://github.com/easylist/easylist
+
+AdGuard Japanese filter
+  japanese.txt   v2.0.79.29
+  AdGuard and the AdGuardFilters contributors
+  https://filters.adtidy.org/extension/chromium/filters/7.txt
+  SHA-256 65af19f234cc7ee983b8895b02c18a1b9792afcc6b391ec48707628190185726
+  https://github.com/AdguardTeam/AdguardFilters
+  GNU GPL version 3
+  https://github.com/AdguardTeam/AdguardFilters/blob/master/LICENSE
+
+The derived filter data in Extension/blockerList.json was converted for Nagi
+on 2026-12-15 UTC. It is provided under GNU GPL version 3 with the same
+attribution as its sources. The conversion retains a subset of simple network
+and cosmetic rules, deduplicates them, accounts for supported exceptions and
+adds the Nagi base rules. The original lists, base inputs, conversion code and
+build instructions are included. From the Nagi directory run sh Tools/build.sh
+with Python 3.9+ and Swift 6 in Swift 5 language mode. See COPYING.txt for the
+complete license and disclaimer of warranty. This notice covers filter data.
+Optional updates download newer editions from the sources above.

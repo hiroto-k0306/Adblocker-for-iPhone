@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Nagi Video",
+  "description": "SafariのTwitch・YouTubeで、許可したサイトの動画広告に表示されるスキップボタンを操作します。",
+  "version": "0.2.0",
+  "icons": { "1024": "Nagi.png" },
+  "permissions": ["nativeMessaging"],
+  "background": { "scripts": ["background.js"], "persistent": false },
+  "content_scripts": [{
+    "matches": [
+      "https://www.twitch.tv/*", "https://m.twitch.tv/*", "https://twitch.tv/*",
+      "https://www.youtube.com/*", "https://m.youtube.com/*", "https://youtube.com/*"
+    ],
+    "js": ["skip.js"],
+    "all_frames": false,
+    "run_at": "document_idle"
+  }]
+}

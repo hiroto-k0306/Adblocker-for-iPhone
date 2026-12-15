@@ -1,0 +1,9 @@
+# Top site, exact ad-only host. Only first-party loads from these sites.
+yahoo.co.jp ads.yahoo.co.jp
+yahoo.co.jp yads.yahoo.co.jp
+youtube.com ads.youtube.com
+pixiv.net ads.pixiv.net
+pixiv.org ad.pixiv.org
+nicovideo.jp ad.nicovideo.jp
+nicovideo.jp ads.nicovideo.jp
+dmm.com ad.dmm.com

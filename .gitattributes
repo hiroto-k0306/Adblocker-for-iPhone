@@ -1,0 +1,8 @@
+Nagi/Filters/*.txt -text
+Nagi/Extension/blockerList.json -text
+Nagi/Rules/*.json -text
+OptionalDNS/*.mobileconfig -text
+OptionalDNS/iOS27/* -text
+*.sh text eol=lf
+*.swift text eol=lf
+*.py text eol=lf

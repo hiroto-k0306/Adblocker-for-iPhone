@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>PayloadVersion</key>
+	<integer>1</integer>
+	<key>PayloadDisplayName</key>
+	<string>凪 | 広告ドメイン限定DNS（リワード温存版）</string>
+	<key>PayloadType</key>
+	<string>Configuration</string>
+	<key>PayloadIdentifier</key>
+	<string>local.nagi.optional.limiteddns.rewardsafe</string>
+	<key>PayloadUUID</key>
+	<string>7E8B6E4A-2A1D-4E53-9C4B-1D8A9E52B310</string>
+	<key>PayloadDescription</key>
+	<string>個人用・試験版。リワード動画広告とGoogle AdMob系を除いた指定10ドメインとそのサブドメインのDNS問い合わせ先を外部のAdGuard DNSに変更します。元に戻すには、このプロファイルを削除してください。</string>
+	<key>PayloadRemovalDisallowed</key>
+	<false/>
+	<key>PayloadContent</key>
+	<array>
+		<dict>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+			<key>PayloadDisplayName</key>
+			<string>凪 | 広告ドメイン限定DNS（リワード温存版）</string>
+			<key>PayloadType</key>
+			<string>com.apple.dnsSettings.managed</string>
+			<key>PayloadIdentifier</key>
+			<string>local.nagi.optional.limiteddns.rewardsafe.dns</string>
+			<key>PayloadUUID</key>
+			<string>4C91A2F0-8B3E-4D67-A12C-6F3E7B904A85</string>
+			<key>PayloadDescription</key>
+			<string>対象ドメインの問い合わせ先：dns.adguard-dns.com（DNS over HTTPS）。広告の判定はAdGuard DNSが行います。</string>
+			<key>DNSSettings</key>
+			<dict>
+				<key>DNSProtocol</key>
+				<string>HTTPS</string>
+				<key>ServerURL</key>
+				<string>https://dns.adguard-dns.com/dns-query</string>
+				<key>ServerAddresses</key>
+				<array>
+					<string>94.140.14.14</string>
+					<string>94.140.15.15</string>
+					<string>2a10:50c0::ad1:ff</string>
+					<string>2a10:50c0::ad2:ff</string>
+				</array>
+				<key>SupplementalMatchDomains</key>
+				<array>
+					<string>ad-generation.jp</string>
+					<string>ad-stir.com</string>
+					<string>adsrvr.org</string>
+					<string>amazon-adsystem.com</string>
+					<string>criteo.com</string>
+					<string>criteo.net</string>
+					<string>edge.ads.twitch.tv</string>
+					<string>i-mobile.co.jp</string>
+					<string>nend.net</string>
+					<string>yads.yahoo.co.jp</string>
+				</array>
+			</dict>
+		</dict>
+	</array>
+</dict>
+</plist>

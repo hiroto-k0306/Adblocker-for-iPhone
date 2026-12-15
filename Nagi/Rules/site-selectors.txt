@@ -1,0 +1,17 @@
+# Dedicated display-ad elements. Never hide a player, a video, or a skip control.
+twitch.tv [data-test-selector="sda-wrapper"]
+twitch.tv [data-test-selector="sda-container"]
+twitch.tv [data-test-selector="sda-frame"]
+twitch.tv [data-test-selector="shoppable-sda-wrapper"]
+twitch.tv [data-test-selector="shoppable-sda-container"]
+twitch.tv [data-a-target="shoppable-ad-surface"]
+twitch.tv [data-a-target="directory-banner-ad-slot"]
+twitch.tv [data-a-target="following-banner-ad-slot"]
+twitch.tv .stream-display-ad__wrapper
+youtube.com ytd-ad-slot-renderer
+youtube.com ytm-ad-slot-renderer
+youtube.com ytd-display-ad-renderer
+youtube.com ytm-display-ad-renderer
+youtube.com ytd-in-feed-ad-layout-renderer
+youtube.com ytd-promoted-video-renderer
+youtube.com ytm-promoted-video-renderer

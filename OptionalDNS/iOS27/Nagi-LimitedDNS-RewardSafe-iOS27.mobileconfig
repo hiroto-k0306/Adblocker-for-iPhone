@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>PayloadVersion</key>
+	<integer>1</integer>
+	<key>PayloadDisplayName</key>
+	<string>凪 | 限定DNS（リワード温存版・iOS 27以降）</string>
+	<key>PayloadDescription</key>
+	<string>個人用・未署名。リワード動画広告とGoogle AdMob系を除いた指定10ドメインとその配下へのDNS問い合わせをAdGuard DNSに送ります。Wi-Fiとモバイル通信が対象です。一部の接続に影響するときは、このプロファイルだけを削除してください。</string>
+	<key>PayloadType</key>
+	<string>Configuration</string>
+	<key>PayloadIdentifier</key>
+	<string>local.nagi.limiteddns.rewardsafe.ios27</string>
+	<key>PayloadUUID</key>
+	<string>B38E1D45-9A62-4F18-A7C3-6E2D5B8A4C91</string>
+	<key>PayloadRemovalDisallowed</key>
+	<false/>
+	<key>PayloadContent</key>
+	<array>
+		<dict>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+			<key>PayloadDisplayName</key>
+			<string>凪 | 限定DNS（リワード温存版・iOS 27以降）</string>
+			<key>PayloadDescription</key>
+			<string>個人用・未署名。リワード動画広告とGoogle AdMob系を除いた指定10ドメインとその配下へのDNS問い合わせをAdGuard DNSに送ります。Wi-Fiとモバイル通信が対象です。一部の接続に影響するときは、このプロファイルだけを削除してください。</string>
+			<key>PayloadType</key>
+			<string>com.apple.declarations</string>
+			<key>PayloadIdentifier</key>
+			<string>local.nagi.limiteddns.rewardsafe.ios27.declarations</string>
+			<key>PayloadUUID</key>
+			<string>E42A7C96-3F50-4D29-B814-7A3C6E9F2D05</string>
+			<key>Declarations</key>
+			<array>
+				<data>
+				ewogICJUeXBlIjogImNvbS5hcHBsZS5hY3RpdmF0aW9u
+				LnNpbXBsZSIsCiAgIklkZW50aWZpZXIiOiAiNUIzRjlD
+				MTAtN0Q0Mi00QTg2LTlFMTUtOEM0QTJCNkQzRjcwIiwK
+				ICAiU2VydmVyVG9rZW4iOiAiQTYyRDRFODktMUIwNy00
+				QzM1LThGOTItNEU3QzFENUE5QjY0IiwKICAiUGF5bG9h
+				ZCI6IHsKICAgICJTdGFuZGFyZENvbmZpZ3VyYXRpb25z
+				IjogWwogICAgICAiOUE0RTJGMTgtNkMzQi00QjcxLThE
+				MjUtM0Y3QzFFOTBBNDIyIgogICAgXQogIH0KfQo=
+				</data>
+				<data>
+				ewogICJUeXBlIjogImNvbS5hcHBsZS5jb25maWd1cmF0
+				aW9uLm5ldHdvcmsuZG5zLXNldHRpbmdzIiwKICAiSWRl
+				bnRpZmllciI6ICI5QTRFMkYxOC02QzNCLTRCNzEtOEQy
+				NS0zRjdDMUU5MEE0MjIiLAogICJTZXJ2ZXJUb2tlbiI6
+				ICJEMTdCOEEzNC01RTI5LTRGMEMtQjY0OC0yQTlFNEM3
+				MTVEMDMiLAogICJQYXlsb2FkIjogewogICAgIlZpc2li
+				bGVOYW1lIjogIuWHqiB8IOmZkOWumkROU++8iOODquOD
+				r+ODvOODiea4qeWtmOeJiOODu2lPUyAyN+S7pemZje+8
+				iSIsCiAgICAiRE5TU2V0dGluZ3MiOiB7CiAgICAgICJE
+				TlNQcm90b2NvbCI6ICJIVFRQUyIsCiAgICAgICJTZXJ2
+				ZXJVUkwiOiAiaHR0cHM6Ly9kbnMuYWRndWFyZC1kbnMu
+				Y29tL2Rucy1xdWVyeSIsCiAgICAgICJTZXJ2ZXJBZGRy
+				ZXNzZXMiOiBbCiAgICAgICAgIjk0LjE0MC4xNC4xNCIs
+				CiAgICAgICAgIjk0LjE0MC4xNS4xNSIsCiAgICAgICAg
+				IjJhMTA6NTBjMDo6YWQxOmZmIiwKICAgICAgICAiMmEx
+				MDo1MGMwOjphZDI6ZmYiCiAgICAgIF0sCiAgICAgICJT
+				dXBwbGVtZW50YWxNYXRjaERvbWFpbnMiOiBbCiAgICAg
+				ICAgImFkLWdlbmVyYXRpb24uanAiLAogICAgICAgICJh
+				ZC1zdGlyLmNvbSIsCiAgICAgICAgImFkc3J2ci5vcmci
+				LAogICAgICAgICJhbWF6b24tYWRzeXN0ZW0uY29tIiwK
+				ICAgICAgICAiY3JpdGVvLmNvbSIsCiAgICAgICAgImNy
+				aXRlby5uZXQiLAogICAgICAgICJlZGdlLmFkcy50d2l0
+				Y2gudHYiLAogICAgICAgICJpLW1vYmlsZS5jby5qcCIs
+				CiAgICAgICAgIm5lbmQubmV0IiwKICAgICAgICAieWFk
+				cy55YWhvby5jby5qcCIKICAgICAgXSwKICAgICAgIkFs
+				bG93RmFpbG92ZXIiOiBmYWxzZQogICAgfQogIH0KfQo=
+				</data>
+			</array>
+		</dict>
+	</array>
+</dict>
+</plist>

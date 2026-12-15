@@ -1,0 +1,31 @@
+{
+  "Type": "com.apple.configuration.network.dns-settings",
+  "Identifier": "9A4E2F18-6C3B-4B71-8D25-3F7C1E90A422",
+  "ServerToken": "D17B8A34-5E29-4F0C-B648-2A9E4C715D03",
+  "Payload": {
+    "VisibleName": "凪 | 限定DNS（リワード温存版・iOS 27以降）",
+    "DNSSettings": {
+      "DNSProtocol": "HTTPS",
+      "ServerURL": "https://dns.adguard-dns.com/dns-query",
+      "ServerAddresses": [
+        "94.140.14.14",
+        "94.140.15.15",
+        "2a10:50c0::ad1:ff",
+        "2a10:50c0::ad2:ff"
+      ],
+      "SupplementalMatchDomains": [
+        "ad-generation.jp",
+        "ad-stir.com",
+        "adsrvr.org",
+        "amazon-adsystem.com",
+        "criteo.com",
+        "criteo.net",
+        "edge.ads.twitch.tv",
+        "i-mobile.co.jp",
+        "nend.net",
+        "yads.yahoo.co.jp"
+      ],
+      "AllowFailover": false
+    }
+  }
+}
