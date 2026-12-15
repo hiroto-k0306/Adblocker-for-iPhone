@@ -33,7 +33,7 @@ jobs:
     runs-on: macos-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Run baseline checks
         run: |
@@ -147,7 +147,7 @@ jobs:
           ls -lh build/out
 
       - name: Upload workflow artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: nagi-local-${{ steps.meta.outputs.app_version }}
           path: build/out/*

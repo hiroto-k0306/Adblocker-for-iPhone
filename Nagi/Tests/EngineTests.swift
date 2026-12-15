@@ -154,7 +154,12 @@ private func rejects<T>(_ body: () throws -> T, line: Int = #line) throws {
         try await engine.commit()
         try check(try !fm.fileExists(atPath:store.directory(v1).path) && fm.fileExists(atPath:store.directory(v2).path))
         let repeated = try await engine.prepare(.download,current:v3) { updated.inputs[$0]! }
-        try check(repeated.candidate == nil && repeated.problems.isEmpty)
+        let v3Inputs = try store.inputs(v3)
+        let eqInfo = v3.options.enabled.map { k in
+            "\(k.rawValue):eq=\(updated.inputs[k] == v3Inputs[k]),u=\(updated.inputs[k]?.count ?? -1),s=\(v3Inputs[k]?.count ?? -1)"
+        }.joined(separator: ";")
+        try check(repeated.candidate == nil && repeated.problems.isEmpty,
+                  "cand=\(repeated.candidate != nil) problems=\(repeated.problems) \(eqInfo)")
         let stale = try await engine.prepare(.download,current:v3) { raw[$0]! }
         try check(stale.candidate == nil && stale.problems.count == 1)
         try Data().write(to:store.directory(v3).appendingPathComponent("japanese.txt"))
